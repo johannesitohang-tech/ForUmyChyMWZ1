@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Cahaya — Semestanya Johannes</title>
+
+  <!-- Google Fonts Elegan -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================
+       VARIABEL TEMA (LIGHT MODE & DARK MODE)
+       ========================================= */
+    :root[data-theme="light"] {
+      --bg-gradient: linear-gradient(135deg, #ffe4ef 0%, #ffffff 50%, #e0f2fe 100%);
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --card-border: rgba(244, 114, 182, 0.3);
+      --text-primary: #2d2336;
+      --text-secondary: #5c5066;
+      --accent-primary: #ec4899;     /* Pink Elegan */
+      --accent-secondary: #38bdf8;   /* Biru Muda */
+      --accent-glow: rgba(236, 72, 153, 0.2);
+      --nav-bg: rgba(255, 255, 255, 0.88);
+      --shadow-soft: 0 12px 35px rgba(236, 72, 153, 0.12);
+    }
+
+    :root[data-theme="dark"] {
+      --bg-gradient: linear-gradient(135deg, #05070e 0%, #0b1530 55%, #070b19 100%);
+      --card-bg: rgba(13, 22, 48, 0.88);
+      --card-border: rgba(212, 175, 55, 0.35);
+      --text-primary: #f8f5ec;
+      --text-secondary: #cbd5e1;
+      --accent-primary: #d4af37;     /* Gold Mewah */
+      --accent-secondary: #1e3a8a;   /* Navy */
+      --accent-glow: rgba(212, 175, 55, 0.25);
+      --nav-bg: rgba(7, 11, 25, 0.9);
+      --shadow-soft: 0 15px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    /* =========================================
+       RESET & TYPOGRAPHY ELEGAN
+       ========================================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.75;
+      transition: background 0.45s ease, color 0.45s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    h1, h2, .brand, .welcome-title, .letter-header {
+      font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================
+       1. WELCOME GATE (HALAMAN MASUK)
+       ========================================= */
+    .welcome-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #ffd6e7 0%, #ffffff 48%, #d6efff 100%);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      overflow-y: auto;
+    }
+
+    .welcome-screen.fade-out {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+
+    .welcome-card {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+      width: 100%;
+      text-align: center;
+      padding: 44px 28px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(236, 72, 153, 0.3);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(236, 72, 153, 0.16), 0 8px 25px rgba(56, 189, 248, 0.14);
+      animation: floatCard 4s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .welcome-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #ec4899;
+      background: rgba(236, 72, 153, 0.1);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .welcome-title {
+      font-size: clamp(1.3rem, 3.4vw, 2rem);
+      font-weight: 700;
+      color: #2d2336;
+      line-height: 1.55;
+      margin-bottom: 30px;
+    }
+
+    .welcome-title span {
+      display: block;
+      margin-top: 10px;
+      font-style: italic;
+      font-weight: 600;
+      color: #db2777;
+    }
+
+    .start-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 38px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ec4899 0%, #38bdf8 100%);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(236, 72, 153, 0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .start-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.45);
+    }
+
+    .welcome-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .welcome-particles span {
+      position: absolute;
+      color: #ec4899;
+      opacity: 0.35;
+      animation: riseParticle 8s linear infinite;
+      user-select: none;
+    }
+
+    @keyframes riseParticle {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.45; }
+      80% { opacity: 0.45; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* =========================================
+       2. ANIMASI TRANSISI MASUK
+       ========================================= */
+    .transition-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: radial-gradient(circle, #ffffff 0%, #ffe4ef 55%, #e0f2fe 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    .transition-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .transition-content {
+      text-align: center;
+    }
+
+    .pulse-heart {
+      font-size: 3.4rem;
+      color: #ec4899;
+      animation: pulseStar 1.1s ease-in-out infinite;
+    }
+
+    .transition-text {
+      margin-top: 12px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.25rem, 3vw, 1.65rem);
+      font-style: italic;
+      color: #2d2336;
+    }
+
+    @keyframes pulseStar {
+      0%, 100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    /* =========================================
+       3. HEADER & NAVBAR
+       ========================================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--card-border);
+      transition: background 0.4s ease;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text-primary);
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .brand span {
+      color: var(--accent-primary);
+      font-style: italic;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      color: var(--accent-primary);
+      background: var(--accent-glow);
+    }
+
+    .nav-btn.active {
+      color: #ffffff;
+      background: var(--accent-primary);
+      font-weight: 600;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+
+    :root[data-theme="dark"] .nav-btn.active {
+      color: #060913;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-primary);
+      font-size: 1.2rem;
+      padding: 5px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    /* =========================================
+       4. KONTEN HALAMAN & SURAT CINTA
+       ========================================= */
+    .content-wrapper {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .page-section {
+      display: none;
+      animation: pageReveal 0.65s ease forwards;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-banner {
+      text-align: center;
+      max-width: 740px;
+      margin: 0 auto 36px;
+    }
+
+    .chapter-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--accent-primary);
+      margin-bottom: 10px;
+    }
+
+    .page-title {
+      font-size: clamp(1.75rem, 4.2vw, 2.8rem);
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .page-subtitle {
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      color: var(--text-secondary);
+    }
+
+    /* Kartu Surat Cinta */
+    .love-letter-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 36px 38px;
+      margin-bottom: 48px;
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(12px);
+    }
+
+    .highlight-letter {
+      border-width: 2px;
+      border-color: var(--accent-primary);
+    }
+
+    .letter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 22px;
+      border-bottom: 1px dashed var(--card-border);
+      color: var(--accent-primary);
+      font-style: italic;
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+    }
+
+    .letter-ornament {
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .letter-body p {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.18rem, 2.5vw, 1.35rem);
+      line-height: 1.82;
+      margin-bottom: 16px;
+      color: var(--text-primary);
+    }
+
+    .letter-sign {
+      margin-top: 24px;
+      font-style: italic;
+    }
+
+    .letter-sign strong {
+      color: var(--accent-primary);
+      font-style: normal;
+    }
+
+    /* =========================================
+       5. GALERI FOTO & VIDEO VIMEO
+       ========================================= */
+    .media-block {
+      margin-bottom: 48px;
+    }
+
+    .section-heading {
+      font-size: clamp(1.4rem, 3vw, 1.7rem);
+      text-align: center;
+      margin-bottom: 24px;
+      color: var(--text-primary);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .photo-grid.two-col {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .photo-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.35s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .photo-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-card figcaption {
+      padding: 13px 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    /* Grid Video */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .video-grid.single-col {
+      grid-template-columns: 1fr;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .video-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .video-responsive {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #000;
+    }
+
+    .video-responsive iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-caption {
+      margin-top: 11px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+    }
+
+    /* =========================================
+       6. FOOTER & RESPONSIVE HP (MOBILE)
+       ========================================= */
+    .footer {
+      text-align: center;
+      padding: 26px 18px;
+      border-top: 1px solid var(--card-border);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer strong {
+      color: var(--accent-primary);
+    }
+
+    /* Tablet & HP */
+    @media (max-width: 900px) {
+      .mobile-menu-btn {
+        display: inline-block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 1px);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        background: var(--nav-bg);
+        backdrop-filter: blur(16px);
+        padding: 14px 20px 18px;
+        border-bottom: 1px solid var(--card-border);
+        box-shadow: var(--shadow-soft);
+        display: none;
+        gap: 6px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-btn {
+        width: 100%;
+        text-align: center;
+        padding: 10px 16px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .content-wrapper {
+        padding: 24px 14px 56px;
+      }
+
+      .welcome-card {
+        padding: 32px 20px;
+        border-radius: 22px;
+      }
+
+      .start-btn {
+        width: 100%;
+        max-width: 260px;
+        padding: 13px 24px;
+      }
+
+      .love-letter-card {
+        padding: 24px 18px;
+        border-radius: 18px;
+        margin-bottom: 36px;
+      }
+
+      .hero-banner,
+      .media-block {
+        margin-bottom: 36px;
+      }
+
+      .photo-grid,
+      .photo-grid.two-col,
+      .video-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .theme-label {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LAYAR MASUK (WELCOME GATE) -->
+  <section id="welcome-screen" class="welcome-screen">
+    <div class="welcome-particles" id="particles"></div>
+    <div class="welcome-card">
+      <div class="welcome-badge">✦ Private Universe ✦</div>
+      <h1 class="welcome-title">
+        "Yang boleh masuk website ini hanya cewenya Johannes.<br />
+        <span>Kalau kamu cewenya, silahkan tekan tombol start."</span>
+      </h1>
+      <button id="start-btn" class="start-btn">
+        <span>Start</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ANIMASI TRANSISI MASUK -->
+  <div id="transition-overlay" class="transition-overlay">
+    <div class="transition-content">
+      <div class="pulse-heart">✦</div>
+      <p class="transition-text">Halowwww Anak Kicikkkk...</p>
+    </div>
+  </div>
+
+  <!-- KONTEN UTAMA WEBSITE -->
+  <div id="main-app" class="main-app hidden">
+
+    <!-- HEADER & NAVIGASI -->
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="#" class="brand" data-page="home">J <span>&</span> C</a>
+
+        <nav class="nav-links" id="nav-links">
+          <button class="nav-btn active" data-page="home">LOVE</button>
+          <button class="nav-btn" data-page="star">Star</button>
+          <button class="nav-btn" data-page="moon">Moon</button>
+          <button class="nav-btn" data-page="sun">Sun</button>
+          <button class="nav-btn" data-page="galaxy">Galaxy</button>
+          <button class="nav-btn" data-page="light">Light</button>
+        </nav>
+
+        <div class="nav-actions">
+          <button id="theme-toggle" class="theme-toggle" aria-label="Ganti Tema" title="Ganti Mode Terang / Gelap">
+            <span class="theme-icon">🌙</span>
+            <span class="theme-label">Dark</span>
+          </button>
+          <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Buka Menu">☰</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- AREA HALAMAN DINAMIS -->
+    <main class="content-wrapper">
+
+      <!-- 1. LOVE (GENERAL LOVE LETTER) -->
+      <section id="page-home" class="page-section active">
+        <div class="hero-banner">
+          <span class="chapter-tag">LOVE</span>
+          <h1 class="page-title">Halowww my Love</h1>
+        </div>
+
+        <article class="love-letter-card">
+          <div class="letter-header">
+            <span class="letter-date">For u My Love</span>
+            <span class="letter-ornament">❦</span>
+          </div>
+          <div class="letter-body">
+            <p>
+              Aku tidak pernah benar-benar tahu bagaimana cara menjelaskan cinta. Barangkali, cinta memang bukan sesuatu yang selalu membutuhkan penjelasan. Terkadang, ia hanya hadir, tumbuh diam-diam, kemudian membuat hal-hal sederhana terasa jauh lebih istimewa.
+            </p>
+            <p>
+              Aku menyukai banyak hal tentangmu. Caramu tersenyum, caramu bercerita, bahkan hal-hal kecil yang mungkin tidak pernah kamu sadari. Ada sesuatu tentang dirimu yang membuatku ingin mengenalmu lebih jauh, bukan hanya tentang siapa dirimu hari ini, tetapi juga tentang segala cerita yang membentukmu menjadi seseorang yang sekarang.
+            </p>
+            <p>
+                Aku tidak berjanji akan selalu punya kata-kata yang indah. Namun, aku ingin selalu punya alasan untuk memperlakukanmu dengan baik, mendengarkan ceritamu, menghargai keberadaanmu, dan memilihmu bahkan dalam hari-hari yang tidak selalu mudah.
+            </p>
+            <p>
+                Sebab bagiku, mencintai bukan hanya tentang menemukan seseorang yang membuat hati berdebar, melainkan tentang menemukan seseorang yang ingin terus kita kenal, bahkan setelah kita mengetahui banyak hal tentangnya.
+            </p>
+            <p class="letter-sign">Dan, sejauh ini, orang itu adalah kamu.<br /><strong>Johannes</strong></p>
+          </div>
+        </article>
+
+        <div class="media-block">
+          <h2 class="section-heading"></h2>
+          <div class="photo-grid">
+            <!-- GANTI URL src DI BAWAH DENGAN LINK IMGBB KAMU NANTI -->
+            <figure class="photo-card">
+              <img src="https://i.ibb.co.com/xtc2L6kq/snapgram-io-chbp6y0r2y7d.jpg"  />
+              <figcaption></figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="https://i.ibb.co.com/Lh81L5Db/Screenshot-2026-11-29-05-48-17-923-com-instagram-android.jpg" />
+              <figcaption></figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="https://i.ibb.co.com/cKJH5JZM/Screenshot-2026-11-27-14-51-26-755-com-instagram-android.jpg" />
+              <figcaption></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="media-block">
+          <h2 class="section-heading"></h2>
+          <div class="video-grid">
+            <div class="video-card">
+              <div class="video-responsive">
+                <iframe src="https://player.vimeo.com/video/1255867880?h=bc7968b0f4" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <p class="video-caption"></p>
+            </div>
+            <div class="video-card">
+              <div class="video-responsive">
+                <iframe src="https://player.vimeo.com/video/1255867831?h=b9683ba391" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <p class="video-caption"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. HALAMAN STAR -->
+      <section id="page-star" class="page-section">
+        <div class="hero-banner">
+          <span class="chapter-tag">Star</span>
+          <h1 class="page-title">Haloww my Star</h1>
+        </div>
+
+        <article class="love-letter-card">
+          <div class="letter-header">
+            <span class="letter-date">For u My Star</span>
+            <span class="letter-ornament">★</span>
+          </div>
+          <div class="letter-body">
+            <p>
+              Pernahkah kamu memperhatikan bintang-bintang di langit malam?
+            </p>
+            <p>
+              Mereka begitu jauh, tetapi selalu punya cara untuk membuat malam terasa lebih indah. Mereka tidak perlu menjadi yang paling besar, paling terang, ataupun paling dekat untuk bisa dikagumi.
+            </p>
+            <p>
+                Menurutku, kamu seperti itu.
+            </p>
+            <p>
+                Kamu punya caramu sendiri untuk bersinar. Tidak harus selalu menjadi pusat perhatian, tidak harus selalu terlihat sempurna, dan tidak harus menjadi seperti orang lain. Sebab ada keindahan dalam dirimu yang tidak perlu dibandingkan dengan siapa pun.
+            </p>
+            <p>
+                Aku ingin kamu tahu bahwa kamu tidak harus selalu bersinar untuk membuatku mengagumimu. Bahkan pada hari-hari ketika kamu merasa redup, ketika kamu meragukan dirimu sendiri, atau ketika dunia terasa terlalu berat, kamu tetaplah seseorang yang berharga.
+            </p>
+            <p>
+                Kalau suatu hari kamu lupa betapa istimewanya dirimu, izinkan aku menjadi seseorang yang mengingatkanmu.
+            </p>
+            <p>
+                Sebab bintang tidak kehilangan keindahannya hanya karena ada malam ketika cahayanya sulit terlihat.
+            </p>
+            <p class="letter-sign">Pengagum mu,<br /><strong>Johannes</strong></p>
+          </div>
+        </article>
+
+        <div class="media-block">
+          <h2 class="section-heading"></h2>
+          <div class="photo-grid two-col">
+            <!-- GANTI URL src DI BAWAH DENGAN LINK IMGBB KAMU NANTI -->
+            <figure class="photo-card">
+              <img src="https://i.ibb.co.com/xtc2L6kq/snapgram-io-chbp6y0r2y7d.jpg"  />
+              <figcaption></figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="https://i.ibb.co.com/9Hrd58jL/snaptik-app-7717883419346210066-slide-1.jpg" />
+              <figcaption></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="media-block">
+          <h2 class="section-heading"></h2>
+          <div class="video-grid">
+            <div class="video-card">
+              <div class="video-responsive">
+                <iframe src="https://player.vimeo.com/video/1255867658?h=8aa160c1b1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <p class="video-caption"></p>
+            </div>
+            <div class="video-card">
+              <div class="video-responsive">
+                <iframe src="https://player.vimeo.com/video/1255867898?h=348cbd1b34" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <p class="video-caption"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. HALAMAN MOON -->
+      <section id="page-moon" class="page-section">
+        <div class="hero-banner">
+          <span class="chapter-tag">Moon</span>
+          <h1 class="page-title">Halowwww My Moon</h1>
+        </div>
+
+        <article class="love-letter-card">
+          <div class="letter-header">
+            <span class="letter-date">For u My Moon</span>
+            <span class="letter-ornament">☽</span>
+          </div>
+          <div class="letter-body">
+            <p>
+              Jika bintang mengajarkanku tentang keindahan, maka bulan mengajarkanku tentang penerimaan.
+            </p>
+            <p>
+              Bulan tidak selalu hadir dalam bentuk yang sama. Ada kalanya ia tampak utuh, ada kalanya hanya separuh, bahkan ada malam ketika ia seolah menghilang dari pandangan.
+            </p>
+            <p>
+                Namun, kita tahu bahwa bulan tidak pernah benar-benar kehilangan dirinya.
+            </p>
+            <p>
+                Begitu juga denganmu, sayang.
+            </p>
+            <p>
+                Aku tidak ingin hanya mengenalmu dalam versi terbaikmu. Aku juga ingin mengenal hari-harimu yang melelahkan, cerita-cerita yang sulit kamu ungkapkan, kekhawatiran yang mungkin kamu simpan sendiri, dan sisi dirimu yang tidak selalu bisa diperlihatkan kepada dunia.
+            </p>
+            <p>
+                Kamu tidak harus selalu baik-baik saja di hadapanku. Tidak harus selalu tersenyum, tidak harus selalu kuat, dan tidak harus menyembunyikan segala sesuatu hanya karena takut terlihat berbeda.
+            </p>
+            <p>
+                Kalau dunia menuntutmu untuk selalu menjadi sempurna, semoga bersamaku kamu bisa belajar bahwa menjadi manusia juga berarti memiliki kekurangan.
+            </p>
+            <p>
+                Aku ingin mencintaimu dalam setiap fasemu, bukan hanya ketika kamu sedang menjadi purnama.
+            </p>
+            <p><strong>Johannes</strong></p>
+          </div>
+        </article>
+
+        <div class="media-block">
+          <h2 class="section-heading"></h2>
+          <div class="photo-grid two-col">
+            <!-- GANTI URL src DI BAWAH DENGAN LINK IMGBB KAMU NANTI -->
+            <figure class="photo-card">
+              <img src="https://i.ibb.co.com/1fpxg4CF/Screenshot-2026-12-10-08-39-39-247-com-instagram-android.jpg" />
+              <figcaption></figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="https://i.ibb.co.com/LDfxcjYG/snapgram-io-7myjm5s5ybhr.jpg" />
+              <figcaption></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="media-block">
+          <h2 class="section-heading"></h2>
+          <div class="video-grid">
+            <div class="video-card">
+              <div class="video-responsive">
+                <iframe src="https://player.vimeo.com/video/1255867882?h=1f483e3f26" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <p class="video-caption"></p>
+            </div>
+            <div class="video-card">
+              <div class="video-responsive">
+                <iframe src="https://player.vimeo.com/video/1255867659?h=b7a819a875" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <p class="video-caption"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. HALAMAN SUN -->
+      <section id="page-sun" class="page-section">
+        <div class="hero-banner">
+          <span class="chapter-tag">Sun</span>
+          <h1 class="page-title">Halowwwww My Sun</h1>
+        </div>
+
+        <article class="love-letter-card">
+          <div class="letter-header">
+            <span class="letter-date">For u My Sun</span>
+            <span class="letter-ornament">☀</span>
+          </div>
+          <div class="letter-body">
+            <p>
+              Ada satu hal yang menarik dari matahari. Ia tidak pernah meminta siapa pun untuk mengakui kehadirannya, tetapi hampir semua kehidupan merasakan manfaat dari sinarnya.
+            </p>
+            <p>
+              Bagiku, kamu juga punya sesuatu yang serupa.
+            </p>
+            <p>
+                Kehadiranmu bisa membuat hari yang biasa saja terasa lebih menyenangkan. Hal-hal sederhana menjadi punya cerita, percakapan singkat bisa meninggalkan kesan, dan waktu yang berjalan terasa sedikit lebih berharga.
+            </p>
+            <p>
+                Aku tidak tahu apakah kamu menyadari pengaruh kecil itu. Namun, aku ingin kamu tahu bahwa kehadiranmu membawa kehangatan tersendiri dalam hidupku.
+            </p>
+            <p>
+                Meski begitu, aku tidak ingin menjadikanmu matahari yang harus selalu menghangatkan semua orang sampai lupa menjaga dirimu sendiri.
+            </p>
+            <p>
+                Kamu juga berhak beristirahat. Kamu juga berhak menerima kasih sayang, perhatian, dan kehangatan yang selama ini mungkin sering kamu berikan kepada orang lain.
+            </p>
+            <p>
+                Dan jika suatu hari kamu merasa kehabisan tenaga untuk bersinar, semoga aku bisa menjadi tempat yang nyaman untukmu beristirahat.
+            </p>
+            <p><strong>Johannes</strong></p>
+          </div>
+        </article>
+
+        <div class="media-block">
+          <h2 class="section-heading"></h2>
+          <div class="photo-grid two-col">
+            <!-- GANTI URL src DI BAWAH DENGAN LINK IMGBB KAMU NANTI -->
+            <figure class="photo-card">
+              <img src="https://i.ibb.co.com/JWxw0fTq/snaptik-app-7717884049716497682-slide-1.jpg" />
+              <figcaption></figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="https://i.ibb.co.com/Xrkt4TnD/Screenshot-2026-12-04-20-31-01-303-com-instagram-android.jpg" />
+              <figcaption></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="media-block">
+          <h2 class="section-heading"></h2>
+          <div class="video-grid single-col">
+            <div class="video-card">
+              <div class="video-responsive">
+                <iframe src="https://player.vimeo.com/video/1255867452?h=4212842e1a" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <p class="video-caption"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. HALAMAN GALAXY -->
+      <section id="page-galaxy" class="page-section">
+        <div class="hero-banner">
+          <span class="chapter-tag">Galaxy</span>
+          <h1 class="page-title">Halowwww My Galaxy</h1>
+          <p class="page-subtitle">Luas, indah, penuh warna, dan tidak pernah habis untuk kukagumi.</p>
+        </div>
+
+        <article class="love-letter-card">
+          <div class="letter-header">
+            <span class="letter-date">For u My Galaxy</span>
+            <span class="letter-ornament">✦</span>
+          </div>
+          <div class="letter-body">
+            <p>Untuk semesta terindahku,</p>
+            <p>
+              Semakin jauh aku membayangkan semesta, semakin aku menyadari betapa luasnya segala sesuatu yang belum kita ketahui.
+            </p>
+            <p>
+              Ada miliaran bintang, planet, dan galaksi yang mungkin tidak akan pernah selesai kita jelajahi. Di antara begitu banyak kemungkinan, kita dipertemukan dalam satu ruang dan waktu yang sama.
+            </p>
+            <p>
+                Bukankah itu sesuatu yang luar biasa?
+            </p>
+            <p>
+                Dari sekian banyak manusia yang menjalani kehidupannya masing-masing, dari sekian banyak jalan yang mungkin kita tempuh, ada satu pertemuan yang akhirnya mempertemukan kita.
+            </p>
+            <p>
+                Aku tidak tahu bagaimana semesta bekerja. Aku juga tidak ingin terlalu jauh menafsirkan setiap kebetulan sebagai takdir. Namun, aku tahu bahwa pertemuan denganmu adalah salah satu hal yang ingin aku syukuri.
+            </p>
+            <p>
+                Aku ingin mengenal seluruh galaksimu. Bukan hanya bagian yang indah dan mudah dijangkau, tetapi juga sudut-sudut kecil yang belum pernah kamu ceritakan kepada siapa pun.
+            </p>
+            <p>
+                Aku ingin mendengar mimpi-mimpimu, memahami ketakutanmu, mengenal masa lalumu, dan menjadi seseorang yang ikut menyaksikan bagaimana kamu bertumbuh.
+            </p>
+            <p>
+                Sebab bagiku, mencintaimu bukan berarti ingin memiliki seluruh semestamu. Melainkan ingin menjadi seseorang yang kamu izinkan untuk berjalan bersamamu di dalamnya.
+            </p>
+            <p><strong>Johannes</strong></p>
+          </div>
+        </article>
+
+        <div class="media-block">
+          <h2 class="section-heading"></h2>
+          <div class="photo-grid two-col">
+            <!-- GANTI URL src DI BAWAH DENGAN LINK IMGBB KAMU NANTI -->
+            <figure class="photo-card">
+              <img src="https://i.ibb.co.com/zTKd1BvQ/snaptik-app-7710080707707587858-slide-1.jpg" />
+              <figcaption></figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="https://i.ibb.co.com/23cY3vmZ/snaptik-app-7710079810961247496-slide-1.jpg" />
+              <figcaption></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="media-block">
+          <h2 class="section-heading"></h2>
+          <div class="video-grid single-col">
+            <div class="video-card">
+              <div class="video-responsive">
+                <iframe src="https://player.vimeo.com/video/1255867715?h=c1d9f05885" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <p class="video-caption"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. HALAMAN LIGHT (CAHAYA) -->
+      <section id="page-light" class="page-section">
+        <div class="hero-banner">
+          <span class="chapter-tag">Light</span>
+          <h1 class="page-title">Halowwwww My Light</h1>
+        </div>
+
+        <article class="love-letter-card highlight-letter">
+          <div class="letter-header">
+            <span class="letter-date">For U My light/Cahaya</span>
+            <span class="letter-ornament">✧</span>
+          </div>
+          <div class="letter-body">
+            <p>Cahaya,</p>
+            <p>
+              Aku sengaja meletakkan bagian ini di penghujung surat, karena ada satu alasan sederhana: namamu adalah Cahaya.
+            </p>
+            <p>
+              Setelah berbicara tentang bintang, bulan, matahari, dan galaksi, aku justru ingin kembali kepada sesuatu yang paling dekat denganku, yaitu namamu.
+            <p>
+              Ada sesuatu yang menarik dari cahaya. Ia tidak selalu harus menjadi yang paling terang untuk membuat gelap kehilangan kuasanya. Terkadang, setitik cahaya saja sudah cukup untuk menunjukkan bahwa masih ada jalan yang bisa dilalui.
+            </p>
+            <p>
+                Dan entah bagaimana, aku menemukan makna itu dalam dirimu.
+            </p>
+            <p>
+                Namun, aku ingin kamu tahu bahwa kamu tidak dilahirkan hanya untuk menerangi kehidupan orang lain. Kamu juga pantas memiliki kehidupan yang terang, hati yang tenang, mimpi yang tercapai, dan hari-hari yang penuh kebahagiaan.
+            </p>
+            <p>
+                Jangan pernah merasa harus menjadi cahaya bagi semua orang sampai lupa bahwa dirimu sendiri juga membutuhkan terang.
+            </p>
+            <p>
+                Jika suatu hari perjalananmu terasa gelap, aku tidak ingin sekadar menjadi seseorang yang memintamu untuk terus berjalan. Aku ingin berjalan di sampingmu, menggenggam tanganmu, dan mengingatkanmu bahwa kamu tidak harus melewati semuanya sendirian.
+            </p>
+            <p>
+                Cahaya, terima kasih sudah hadir dalam cerita hidupku.
+            </p>
+            <p>
+                Aku tidak tahu sejauh apa perjalanan ini akan membawa kita. Aku tidak bisa menjanjikan bahwa setiap hari akan selalu dipenuhi hal-hal indah. Namun, aku ingin menjalani setiap bagiannya dengan ketulusan, kesabaran, dan rasa syukur karena pernah dipertemukan denganmu.
+            </p>
+            <p>
+                Dan jika suatu hari nanti seseorang bertanya kepadaku tentang semesta, mungkin aku tidak akan banyak bercerita tentang luasnya galaksi, indahnya bintang, atau terangnya matahari.
+            </p>
+            <p>
+                Aku mungkin hanya akan tersenyum dan berkata:
+            </p>
+            <p>
+                Bahwa aku pernah menemukan seluruh keindahan itu dalam diri seseorang bernama Cahaya.
+            </p>
+            <p>
+                With all my love,
+            </p>
+            <p class="letter-sign">Someone who is grateful to have you in his universe.<br /><strong>Johannes</strong></p>
+          </div>
+        </article>
+
+        <div class="media-block">
+          <h2 class="section-heading"></h2>
+          <div class="photo-grid">
+            <!-- GANTI URL src DI BAWAH DENGAN LINK IMGBB KAMU NANTI -->
+            <figure class="photo-card">
+              <img src="https://i.ibb.co.com/N22VYR15/IMG-20261214-205302.jpg" />
+              <figcaption></figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="https://i.ibb.co.com/TDnws7p8/IMG-20261205-WA0012.jpg" />
+              <figcaption></figcaption>
+            </figure>
+            <figure class="photo-card">
+              <img src="https://i.ibb.co.com/Lh81L5Db/Screenshot-2026-11-29-05-48-17-923-com-instagram-android.jpg" />
+              <figcaption></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="media-block">
+          <h2 class="section-heading">Video Spesial untuk Cahaya</h2>
+          <div class="video-grid">
+            <div class="video-card">
+              <div class="video-responsive">
+                <iframe src="https://player.vimeo.com/video/1255873449?h=69bc1bd619" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <p class="video-caption"></p>
+            </div>
+            <div class="video-card">
+              <div class="video-responsive">
+                <iframe src="https://player.vimeo.com/video/1255873450?h=a4d198e13f" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <p class="video-caption"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>Dibuat dengan sepenuh hati oleh <strong>anak becalll</strong> khusus untuk <strong>anak kicikkkk</strong> ✦</p>
+    </footer>
+
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const welcomeScreen = document.getElementById("welcome-screen");
+      const startBtn = document.getElementById("start-btn");
+      const transitionOverlay = document.getElementById("transition-overlay");
+      const mainApp = document.getElementById("main-app");
+      const particlesContainer = document.getElementById("particles");
+
+      const navButtons = document.querySelectorAll(".nav-btn");
+      const brandLink = document.querySelector(".brand");
+      const pageSections = document.querySelectorAll(".page-section");
+      const navLinksMenu = document.getElementById("nav-links");
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+
+      const themeToggle = document.getElementById("theme-toggle");
+      const themeIcon = themeToggle.querySelector(".theme-icon");
+      const themeLabel = themeToggle.querySelector(".theme-label");
+      const htmlRoot = document.documentElement;
+
+      // 1. Partikel bintang/hati kecil di layar masuk
+      const symbols = ["✦", "♡", "✧", "⋆"];
+      for (let i = 0; i < 22; i++) {
+        const span = document.createElement("span");
+        span.textContent = symbols[i % symbols.length];
+        span.style.left = `${Math.random() * 100}%`;
+        span.style.fontSize = `${Math.random() * 14 + 12}px`;
+        span.style.animationDuration = `${Math.random() * 5 + 6}s`;
+        span.style.animationDelay = `${Math.random() * 4}s`;
+        particlesContainer.appendChild(span);
+      }
+
+      // 2. Animasi saat tombol "Start" ditekan
+      startBtn.addEventListener("click", () => {
+        welcomeScreen.classList.add("fade-out");
+        transitionOverlay.classList.add("active");
+
+        setTimeout(() => {
+          welcomeScreen.classList.add("hidden");
+          mainApp.classList.remove("hidden");
+        }, 700);
+
+        setTimeout(() => {
+          transitionOverlay.classList.remove("active");
+        }, 2000);
+      });
+
+      // 3. Fungsi pindah halaman menu
+      function switchPage(pageName) {
+        navButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.page === pageName);
+        });
+
+        pageSections.forEach((section) => {
+          section.classList.toggle("active", section.id === `page-${pageName}`);
+        });
+
+        navLinksMenu.classList.remove("open");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          switchPage(btn.dataset.page);
+        });
+      });
+
+      brandLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        switchPage("home");
+      });
+
+      // Menu dropdown di HP
+      mobileMenuBtn.addEventListener("click", () => {
+        navLinksMenu.classList.toggle("open");
+      });
+
+      // 4. Saklar Mode Terang & Mode Gelap
+      themeToggle.addEventListener("click", () => {
+        const currentTheme = htmlRoot.getAttribute("data-theme");
+        const nextTheme = currentTheme === "light" ? "dark" : "light";
+
+        htmlRoot.setAttribute("data-theme", nextTheme);
+
+        if (nextTheme === "dark") {
+          themeIcon.textContent = "☀️";
+          themeLabel.textContent = "Light";
+        } else {
+          themeIcon.textContent = "🌙";
+          themeLabel.textContent = "Dark";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
